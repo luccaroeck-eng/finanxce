@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanxce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f1117;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1a1d2e;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #2d3148;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #6c63ff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #6c63ff;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #f7fafc;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: #6c63ff;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #5a52d5;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background-color: #1a1d2e;
+            border: 1px solid #2d3148;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .card .label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f7fafc;
+        }
+
+        .card .change {
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .change.positive { color: #48bb78; }
+        .change.negative { color: #fc8181; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+            font-size: 0.85rem;
+            border-top: 1px solid #2d3148;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Finanxce</h1>
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Märkte</a>
+        <a href="#">Einstellungen</a>
+    </nav>
+</header>
+
+<main>
+    <div class="hero">
+        <h2>Dein Finanz-Überblick</h2>
+        <p>Behalte deine Finanzen im Blick – einfach, schnell und übersichtlich.</p>
+        <button class="btn">Jetzt starten</button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="label">Gesamtvermögen</div>
+            <div class="value">€24.850</div>
+            <div class="change positive">+2,4% diese Woche</div>
+        </div>
+        <div class="card">
+            <div class="label">Portfolio-Rendite</div>
+            <div class="value">+12,3%</div>
+            <div class="change positive">+0,8% heute</div>
+        </div>
+        <div class="card">
+            <div class="label">Ausgaben (März)</div>
+            <div class="value">€1.340</div>
+            <div class="change negative">+5,1% zum Vormonat</div>
+        </div>
+        <div class="card">
+            <div class="label">Sparrate</div>
+            <div class="value">28%</div>
+            <div class="change positive">Ziel: 30%</div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Finanxce &mdash; Alle Rechte vorbehalten.
+</footer>
+
+</body>
+</html>
