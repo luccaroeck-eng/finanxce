@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanxce – HHI-Analyse</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f1117;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1a1d2e;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #2d3148;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #6c63ff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #6c63ff;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 2rem 0 1rem;
+        }
+
+        .page-title h2 {
+            font-size: 2.2rem;
+            color: #f7fafc;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            font-size: 1rem;
+            color: #a0aec0;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .card {
+            background-color: #1a1d2e;
+            border: 1px solid #2d3148;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        /* Input section */
+        .input-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .market-inputs {
+            flex: 1;
+        }
+
+        .market-entry {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .market-entry input[type="text"] {
+            flex: 1;
+            background-color: #0f1117;
+            border: 1px solid #2d3148;
+            color: #e2e8f0;
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            min-width: 0;
+        }
+
+        .market-entry input[type="number"] {
+            width: 100px;
+            background-color: #0f1117;
+            border: 1px solid #2d3148;
+            color: #e2e8f0;
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        .market-entry input:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+
+        .market-entry .unit {
+            color: #718096;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .market-entry .remove-btn {
+            background: none;
+            border: none;
+            color: #fc8181;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 0.25rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .market-entry .remove-btn:hover {
+            color: #feb2b2;
+        }
+
+        .btn {
+            background-color: #6c63ff;
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #5a52d5;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #2d3148;
+            color: #a0aec0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #6c63ff;
+            color: #6c63ff;
+            background-color: transparent;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Presets */
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .preset-btn {
+            background-color: #0f1117;
+            border: 1px solid #2d3148;
+            color: #a0aec0;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            border-color: #6c63ff;
+            color: #6c63ff;
+        }
+
+        /* Results */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-card {
+            background-color: #0f1117;
+            border: 1px solid #2d3148;
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .result-card .label {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .result-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f7fafc;
+        }
+
+        .result-card .sub {
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .concentration-low { color: #48bb78; }
+        .concentration-medium { color: #ecc94b; }
+        .concentration-high { color: #fc8181; }
+
+        /* HHI Gauge */
+        .gauge-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.7rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #2d3148;
+        }
+
+        .data-table th {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .data-table tr:hover td {
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+
+        .share-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #2d3148;
+            overflow: hidden;
+            min-width: 100px;
+        }
+
+        .share-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background-color: #6c63ff;
+            transition: width 0.4s ease;
+        }
+
+        /* Info box */
+        .info-box {
+            background-color: rgba(108, 99, 255, 0.08);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #a0aec0;
+        }
+
+        .info-box strong {
+            color: #e2e8f0;
+        }
+
+        /* Scale indicator */
+        .scale-bar {
+            position: relative;
+            height: 12px;
+            background: linear-gradient(to right, #48bb78, #ecc94b, #fc8181);
+            border-radius: 6px;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .scale-marker {
+            position: absolute;
+            top: -6px;
+            width: 24px;
+            height: 24px;
+            background-color: #fff;
+            border: 3px solid #6c63ff;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #718096;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+            font-size: 0.85rem;
+            border-top: 1px solid #2d3148;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .input-section { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 0.75rem; }
+            nav a { margin-left: 0; margin-right: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Finanxce</h1>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="#">Portfolio</a>
+        <a href="hhi-analyse.html" class="active">Märkte</a>
+        <a href="#">Einstellungen</a>
+    </nav>
+</header>
+
+<main>
+    <div class="page-title">
+        <h2>HHI-Marktkonzentrationsanalyse</h2>
+        <p>Berechne den Herfindahl-Hirschman-Index (HHI) zur Bewertung der Marktkonzentration. Gib die Marktteilnehmer und ihre Marktanteile ein.</p>
+    </div>
+
+    <div class="card">
+        <h3>Beispiel-Märkte</h3>
+        <div class="presets">
+            <button class="preset-btn" onclick="loadPreset('smartphone')">Smartphone-Markt</button>
+            <button class="preset-btn" onclick="loadPreset('cloud')">Cloud-Infrastruktur</button>
+            <button class="preset-btn" onclick="loadPreset('auto')">Automobilindustrie</button>
+            <button class="preset-btn" onclick="loadPreset('monopol')">Monopol</button>
+            <button class="preset-btn" onclick="loadPreset('perfekt')">Perfekter Wettbewerb</button>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <div class="card">
+            <h3>Marktteilnehmer</h3>
+            <div id="marketEntries">
+                <!-- Entries are generated by JS -->
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="addEntry()">+ Teilnehmer</button>
+                <button class="btn" onclick="calculate()">Berechnen</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>HHI-Skala</h3>
+            <div id="scaleSection">
+                <div class="scale-bar">
+                    <div class="scale-marker" id="scaleMarker" style="left: 0%"></div>
+                </div>
+                <div class="scale-labels">
+                    <span>0</span>
+                    <span>1.500</span>
+                    <span>2.500</span>
+                    <span>10.000</span>
+                </div>
+                <div class="info-box">
+                    <strong>HHI-Bewertungsskala:</strong><br>
+                    <span class="concentration-low">&#9679;</span> <strong>Unter 1.500</strong> – Wettbewerbsintensiver Markt<br>
+                    <span class="concentration-medium">&#9679;</span> <strong>1.500 – 2.500</strong> – Mäßig konzentriert<br>
+                    <span class="concentration-high">&#9679;</span> <strong>Über 2.500</strong> – Hochkonzentrierter Markt<br><br>
+                    Der HHI reicht von nahe <strong>0</strong> (viele kleine Anbieter) bis <strong>10.000</strong> (reines Monopol, ein Anbieter mit 100% Marktanteil).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results (hidden until calculation) -->
+    <div id="resultsSection" style="display: none;">
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="label">HHI-Wert</div>
+                <div class="value" id="hhiValue">–</div>
+                <div class="sub" id="hhiCategory">–</div>
+            </div>
+            <div class="result-card">
+                <div class="label">Marktführer</div>
+                <div class="value" id="leaderShare">–</div>
+                <div class="sub" id="leaderName">–</div>
+            </div>
+            <div class="result-card">
+                <div class="label">Anzahl Teilnehmer</div>
+                <div class="value" id="numParticipants">–</div>
+                <div class="sub" id="effectiveNum">–</div>
+            </div>
+            <div class="result-card">
+                <div class="label">Normalisierter HHI</div>
+                <div class="value" id="hhiNormalized">–</div>
+                <div class="sub">0 = perfekt, 1 = Monopol</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="card">
+                <h3>Marktanteile</h3>
+                <div class="chart-wrapper">
+                    <canvas id="shareChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>HHI-Beitrag je Teilnehmer</h3>
+                <div class="chart-wrapper">
+                    <canvas id="contributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+            <h3>Detailübersicht</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Unternehmen</th>
+                        <th>Marktanteil</th>
+                        <th>Visuell</th>
+                        <th>HHI-Beitrag</th>
+                        <th>Anteil am HHI</th>
+                    </tr>
+                </thead>
+                <tbody id="detailTable"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Finanxce &mdash; Alle Rechte vorbehalten.
+</footer>
+
+<script>
+    const COLORS = [
+        '#6c63ff', '#48bb78', '#ecc94b', '#fc8181', '#63b3ed',
+        '#d69e2e', '#ed64a6', '#38b2ac', '#ed8936', '#9f7aea',
+        '#f56565', '#4fd1c5', '#667eea', '#f6ad55', '#68d391'
+    ];
+
+    const PRESETS = {
+        smartphone: [
+            { name: 'Apple', share: 27 },
+            { name: 'Samsung', share: 20 },
+            { name: 'Xiaomi', share: 14 },
+            { name: 'Oppo', share: 9 },
+            { name: 'Vivo', share: 8 },
+            { name: 'Sonstige', share: 22 }
+        ],
+        cloud: [
+            { name: 'AWS', share: 31 },
+            { name: 'Azure', share: 25 },
+            { name: 'Google Cloud', share: 11 },
+            { name: 'Alibaba Cloud', share: 4 },
+            { name: 'Sonstige', share: 29 }
+        ],
+        auto: [
+            { name: 'Toyota', share: 12 },
+            { name: 'Volkswagen', share: 11 },
+            { name: 'Hyundai-Kia', share: 9 },
+            { name: 'Stellantis', share: 8 },
+            { name: 'GM', share: 7 },
+            { name: 'Ford', share: 6 },
+            { name: 'Honda', share: 5 },
+            { name: 'BMW', share: 4 },
+            { name: 'Mercedes-Benz', share: 4 },
+            { name: 'Sonstige', share: 34 }
+        ],
+        monopol: [
+            { name: 'Monopolist', share: 100 }
+        ],
+        perfekt: [
+            { name: 'Firma A', share: 10 },
+            { name: 'Firma B', share: 10 },
+            { name: 'Firma C', share: 10 },
+            { name: 'Firma D', share: 10 },
+            { name: 'Firma E', share: 10 },
+            { name: 'Firma F', share: 10 },
+            { name: 'Firma G', share: 10 },
+            { name: 'Firma H', share: 10 },
+            { name: 'Firma I', share: 10 },
+            { name: 'Firma J', share: 10 }
+        ]
+    };
+
+    let shareChart = null;
+    let contributionChart = null;
+
+    function createEntry(name = '', share = '') {
+        const div = document.createElement('div');
+        div.className = 'market-entry';
+        div.innerHTML = `
+            <input type="text" placeholder="Unternehmen" value="${name}">
+            <input type="number" placeholder="0" min="0" max="100" step="0.1" value="${share}">
+            <span class="unit">%</span>
+            <button class="remove-btn" onclick="removeEntry(this)" title="Entfernen">&times;</button>
+        `;
+        return div;
+    }
+
+    function addEntry(name = '', share = '') {
+        document.getElementById('marketEntries').appendChild(createEntry(name, share));
+    }
+
+    function removeEntry(btn) {
+        const container = document.getElementById('marketEntries');
+        if (container.children.length > 1) {
+            btn.closest('.market-entry').remove();
+        }
+    }
+
+    function loadPreset(key) {
+        const preset = PRESETS[key];
+        const container = document.getElementById('marketEntries');
+        container.innerHTML = '';
+        preset.forEach(p => addEntry(p.name, p.share));
+        calculate();
+    }
+
+    function getEntries() {
+        const entries = [];
+        document.querySelectorAll('.market-entry').forEach(row => {
+            const inputs = row.querySelectorAll('input');
+            const name = inputs[0].value.trim() || 'Unbenannt';
+            const share = parseFloat(inputs[1].value) || 0;
+            if (share > 0) entries.push({ name, share });
+        });
+        return entries;
+    }
+
+    function calculate() {
+        const entries = getEntries();
+        if (entries.length === 0) return;
+
+        const totalShare = entries.reduce((s, e) => s + e.share, 0);
+
+        // Normalize shares to sum to 100%
+        const normalized = entries.map(e => ({
+            name: e.name,
+            share: (e.share / totalShare) * 100
+        }));
+
+        // Sort descending
+        normalized.sort((a, b) => b.share - a.share);
+
+        // Calculate HHI
+        const hhi = normalized.reduce((sum, e) => sum + e.share * e.share, 0);
+        const contributions = normalized.map(e => ({
+            name: e.name,
+            share: e.share,
+            contribution: e.share * e.share,
+            pctOfHhi: (e.share * e.share / hhi) * 100
+        }));
+
+        // Normalized HHI: (HHI - 10000/n) / (10000 - 10000/n)
+        const n = normalized.length;
+        const hhiNorm = n > 1 ? (hhi - 10000 / n) / (10000 - 10000 / n) : 1;
+
+        // Equivalent number of firms
+        const equivFirms = hhi > 0 ? 10000 / hhi : 0;
+
+        // Classification
+        let category, categoryClass;
+        if (hhi < 1500) {
+            category = 'Wettbewerbsintensiv';
+            categoryClass = 'concentration-low';
+        } else if (hhi < 2500) {
+            category = 'Mäßig konzentriert';
+            categoryClass = 'concentration-medium';
+        } else {
+            category = 'Hochkonzentriert';
+            categoryClass = 'concentration-high';
+        }
+
+        // Update results
+        document.getElementById('resultsSection').style.display = '';
+        document.getElementById('hhiValue').textContent = Math.round(hhi).toLocaleString('de-DE');
+        const catEl = document.getElementById('hhiCategory');
+        catEl.textContent = category;
+        catEl.className = 'sub ' + categoryClass;
+
+        document.getElementById('leaderShare').textContent = normalized[0].share.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('leaderName').textContent = normalized[0].name;
+        document.getElementById('numParticipants').textContent = n;
+        document.getElementById('effectiveNum').textContent = 'Effektiv: ' + equivFirms.toFixed(1).replace('.', ',');
+        document.getElementById('hhiNormalized').textContent = hhiNorm.toFixed(3).replace('.', ',');
+
+        // Update scale marker
+        const markerPct = Math.min((hhi / 10000) * 100, 100);
+        document.getElementById('scaleMarker').style.left = markerPct + '%';
+
+        // Detail table
+        const tbody = document.getElementById('detailTable');
+        tbody.innerHTML = contributions.map(c => `
+            <tr>
+                <td>${c.name}</td>
+                <td>${c.share.toFixed(1).replace('.', ',')}%</td>
+                <td><div class="share-bar"><div class="share-bar-fill" style="width: ${c.share}%"></div></div></td>
+                <td>${Math.round(c.contribution).toLocaleString('de-DE')}</td>
+                <td>${c.pctOfHhi.toFixed(1).replace('.', ',')}%</td>
+            </tr>
+        `).join('');
+
+        // Charts
+        updateCharts(contributions);
+
+        // Scroll to results
+        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateCharts(data) {
+        const labels = data.map(d => d.name);
+        const shares = data.map(d => d.share);
+        const contribs = data.map(d => d.contribution);
+        const colors = data.map((_, i) => COLORS[i % COLORS.length]);
+
+        // Pie chart - market shares
+        if (shareChart) shareChart.destroy();
+        shareChart = new Chart(document.getElementById('shareChart'), {
+            type: 'doughnut',
+            data: {
+                labels,
+                datasets: [{
+                    data: shares,
+                    backgroundColor: colors,
+                    borderColor: '#1a1d2e',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#a0aec0', padding: 12, font: { size: 12 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => `${ctx.label}: ${ctx.parsed.toFixed(1).replace('.', ',')}%`
+                        }
+                    }
+                }
+            }
+        });
+
+        // Bar chart - HHI contributions
+        if (contributionChart) contributionChart.destroy();
+        contributionChart = new Chart(document.getElementById('contributionChart'), {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'HHI-Beitrag',
+                    data: contribs,
+                    backgroundColor: colors,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => `HHI-Beitrag: ${Math.round(ctx.parsed.x).toLocaleString('de-DE')}`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: '#2d3148' },
+                        ticks: { color: '#718096' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#a0aec0' }
+                    }
+                }
+            }
+        });
+    }
+
+    // Initialize with default entries
+    (function init() {
+        for (let i = 0; i < 4; i++) addEntry();
+    })();
+</script>
+
+</body>
+</html>
