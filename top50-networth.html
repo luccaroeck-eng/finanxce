@@ -1,0 +1,496 @@
+<title>HNI-Ranking – Nach Vermögen</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14171f;--sub:#5b6472;--line:#e6e9ef;--accent:#2f5bea;--vh:#8a1c3b;--hi:#b45309;--me:#3f6212;--lo:#475569;--un:#94a3b8}
+:root[data-theme=dark]{--bg:#0e1117;--card:#161b23;--ink:#e8ecf2;--sub:#9aa4b2;--line:#252c37;--accent:#6f92ff;--vh:#f0729a;--hi:#f0b25a;--me:#a3d977;--lo:#94a3b8;--un:#5b6675}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1117;--card:#161b23;--ink:#e8ecf2;--sub:#9aa4b2;--line:#252c37;--accent:#6f92ff;--vh:#f0729a;--hi:#f0b25a;--me:#a3d977;--lo:#94a3b8;--un:#5b6675}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}.lede{color:var(--sub);margin:0 0 22px;max-width:800px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--sub);border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:9px;font-size:13.5px;font-weight:600}
+.tabs a.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 24px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 17px;min-width:132px}
+.kpi .v{font-size:21px;font-weight:700}.kpi .l{color:var(--sub);font-size:12px;margin-top:2px}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:13px 16px;color:var(--sub);font-size:13px;margin-bottom:22px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:840px}
+th{text-align:left;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);padding:11px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.rk{font-weight:700;color:var(--sub);width:32px}
+.nm{font-weight:650}.sub{color:var(--sub);font-size:12px;margin-top:2px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct{text-align:center}
+.role{max-width:440px}.rl{font-size:13.5px}.ration{color:var(--sub);font-size:12px;margin-top:3px}
+.ration a{color:var(--accent);text-decoration:none;font-size:11px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:650;border:1px solid currentColor}
+.badge.vh{color:var(--vh)}.badge.hi{color:var(--hi)}.badge.me{color:var(--me)}.badge.lo{color:var(--lo)}.badge.un{color:var(--un)}
+.foot{color:var(--sub);font-size:12.5px;margin-top:22px}
+</style>
+<div class="wrap">
+<h1>Top-50 nach öffentlichem Vermögen</h1>
+<p class="lede">Sortiert <b>rein nach öffentlich belegbarem Vermögenssignal</b> (Vermögens-Stufe → Konfidenz → Bekanntheit), unabhängig vom Kapitaleinsatz bei uns. Stand 15.07.2026.</p>
+<div class="tabs"><a class="" href="top50-hni.html">① Kombiniert (Wichtigkeit für uns)</a><a class="on" href="top50-networth.html">② Rein nach Vermögen</a></div>
+<div class="kpis">
+<div class="kpi"><div class="v">533</div><div class="l">Investoren gesamt</div></div>
+<div class="kpi"><div class="v">332</div><div class="l">identifiziert</div></div>
+<div class="kpi"><div class="v" style="color:var(--vh)">16</div><div class="l">sehr hohes Signal</div></div>
+<div class="kpi"><div class="v" style="color:var(--hi)">79</div><div class="l">hohes Signal</div></div>
+<div class="kpi"><div class="v" style="color:var(--me)">167</div><div class="l">mittel</div></div>
+<div class="kpi"><div class="v">€33,0 Mio.</div><div class="l">Kapital bei uns</div></div>
+</div>
+<div class="note"><b>Wichtig:</b> Für Privatpersonen sind exakte Net-Worth-Zahlen fast nie öffentlich. Dies ist daher ein <b>Vermögens-<i>signal</i>-Ranking</b> in Stufen (sehr hoch → niedrig), belegt durch Unternehmensbesitz, Exits, Family Offices, C-Level-Rollen — <b>keine geschätzten Eurobeträge</b>. Wer kein öffentliches Signal hat (auch Großinvestoren bei uns), erscheint hier nicht. Vertraulich — nur intern.</div>
+<div class="tblwrap"><table>
+<thead><tr><th>#</th><th>Investor:in</th><th class="num">Bei uns</th><th class="num">Portfoliowert</th><th class="ct">Vermögensstufe</th><th>Beleg / Quelle</th><th class="num">Score</th></tr></thead>
+<tbody><tr>
+<td class="rk">1</td>
+<td><div class="nm">Jan Kasper</div><div class="sub">Czech Republic · 71 J. · ID JaKa203</div></td>
+<td class="num">€1.067.946</td>
+<td class="num">€967.012</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder &amp; Managing Partner of ZAKA VC; serial entrepreneur</div><div class="ration">Serial entrepreneur behind 1bn+ EUR turnover businesses (Nay, Electroworld) and founder of a VC fund; multi-decade portfolio of ~52 companies indicates UHNWI-level wealth. <a href="https://zaka.vc/jan-kasper-the-venture-capitalist/" target="_blank" rel="noopener">[1]</a> <a href="https://www.vestbee.com/insights/articles/zaka-vc-is-raising-15-m-fund" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">2</td>
+<td><div class="nm">Florian Schicker</div><div class="sub">Austria · 44 J. · ID FlSc300</div></td>
+<td class="num">€425.000</td>
+<td class="num">€284.194</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Founder of easyname; owner of Nessus GmbH; business angel/investor</div><div class="ration">Reported double-digit-million-euro exit from easyname plus ownership of a profitable ~€6M-revenue data-center business and an active angel portfolio. <a href="https://www.trendingtopics.eu/exit-florian-schicker-easyname/" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.com/Schicker,%20Florian,%20Wien/1309" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">3</td>
+<td><div class="nm">Niklas Köhler</div><div class="sub">Germany · 35 J. · ID NiKö334</div></td>
+<td class="num">€25.000</td>
+<td class="num">€198.422</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder, President &amp; Chief Product Officer of Helsing (defense AI); personal holding Niklas Köhler UG (Munich)</div><div class="ration">Co-founder of a ~EUR 12B company with a substantial equity stake, individually profiled by Forbes — clear UHNWI signal. <a href="https://www.forbes.com/profile/niklas-kohler/" target="_blank" rel="noopener">[1]</a> <a href="https://www.crunchbase.com/person/niklas-k%C3%B6hler-90df" target="_blank" rel="noopener">[2]</a> <a href="https://www.northdata.com/Niklas%20K%C3%B6hler%20UG,%20M%C3%BCnchen/HRB%20226831" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">4</td>
+<td><div class="nm">Ilija Studen</div><div class="sub">Bosnia · 59 J. · ID IlSt247</div></td>
+<td class="num">€150.000</td>
+<td class="num">€166.484</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder &amp; President of STUDEN &amp; Co Holding; CEO of STUDEN Global (Dubai); Belisar Holdings is part of the STUDEN group</div><div class="ration">Owner/co-founder and president of a large multinational agribusiness/commodities holding group, a clear UHNWI industrialist profile. <a href="https://sco-group.com/" target="_blank" rel="noopener">[1]</a> <a href="https://crsummit.net/speakers/ilija-studen-2/" target="_blank" rel="noopener">[2]</a> <a href="https://www.linkedin.com/company/studen-&amp;-co-holding-gmbh" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">5</td>
+<td><div class="nm">Bjorn Henrik Rasmussen</div><div class="sub">Norway · 73 J. · ID BjRa195</div></td>
+<td class="num">€150.000</td>
+<td class="num">€150.000</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Owner and General Manager of Follum Invest AS; Braathen (Braganza) family heir and investor</div><div class="ration">Braathen airline-fortune heir whose net worth was estimated by Kapital at around NOK 1 billion; earned ~NOK 180m in 2019 through Follum Invest. <a href="https://kapital.no/kapital-index/profile/7559764/bjorn-henrik-rasmussen" target="_blank" rel="noopener">[1]</a> <a href="https://finansavisen.no/nyheter/finans/2020/09/04/7563413/braathen-arving-bjorn-henrik-rasmussen-tjente-180-mill.-i-fjor-etter-fulltreff-i-medistim" target="_blank" rel="noopener">[2]</a> <a href="https://www.proff.no/selskap/follum-invest-as/oslo/eiendomshandel-og-utleie/IGA66NX10MV" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">6</td>
+<td><div class="nm">Aaron Michelin</div><div class="sub">Finland · 63 J. · ID AaMi232</div></td>
+<td class="num">€118.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of Corporatum Oy; founder of Enersense International Oyj and Nordic Angel Fund; runs a family investment office</div><div class="ration">30+ year serial entrepreneur, founder of a listed company (Enersense) and a major regional investment firm, running a multi-country family office - strong UHNWI signals. <a href="https://payup.fi/en/henkilokunta/aaron-michelin-2/" target="_blank" rel="noopener">[1]</a> <a href="https://yrittajatietokanta.fi/yrittajatarina/michelin-aaron/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">7</td>
+<td><div class="nm">Markus Lindner</div><div class="sub">Austria · 45 J. · ID MaLi298</div></td>
+<td class="num">€110.000</td>
+<td class="num">€110.724</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; Managing Director of Triple Impact Ventures (Triple Impact Investment GmbH); co-founder of Zoovu and inoqo</div><div class="ration">Co-founder and largest individual shareholder of Zoovu (raised $200M+, partial exit 2022), now running his own investment vehicle and angel portfolio. <a href="https://www.triple-impact.ventures/" target="_blank" rel="noopener">[1]</a> <a href="https://brutkasten.com/artikel/triple-impact-ventures" target="_blank" rel="noopener">[2]</a> <a href="https://www.derbrutkasten.com/co-founder-markus-linder-verlaesst-wiener-startup-zoovu/" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">8</td>
+<td><div class="nm">Alberto Dalmasso</div><div class="sub">Italy · 42 J. · ID AlDa309</div></td>
+<td class="num">€16.574</td>
+<td class="num">€89.828</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-founder &amp; CEO of Satispay</div><div class="ration">Born 1984 in Cuneo, Italy (matches birth year and country); founder/CEO and major shareholder of Satispay, a unicorn fintech that has raised hundreds of millions at &gt;EUR 1bn valuation; also an active angel investor. <a href="https://www.crunchbase.com/person/alberto-dalmasso" target="_blank" rel="noopener">[1]</a> <a href="https://www.ispionline.it/en/bio/alberto-dalmasso" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">9</td>
+<td><div class="nm">Paul Netzsch</div><div class="sub">Germany · 40 J. · ID PaNe315</div></td>
+<td class="num">€75.480</td>
+<td class="num">€75.480</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Managing Director of MP Netzsch GmbH; Executive Board member (Strategy &amp; Innovation) of Erich NETZSCH GmbH &amp; Co. Holding KG (NETZSCH Group)</div><div class="ration">Member of the owning family and top management of the NETZSCH Group, a large well-known global industrial company - a clear UHNWI/major-family-fortune signal. <a href="https://www.netzsch.com/en/company/management" target="_blank" rel="noopener">[1]</a> <a href="https://familienunternehmen.eu/familienunternehmen-netzsch-paul-netzsch-33-wird-teil-der-geschaeftsfuehrung/" target="_blank" rel="noopener">[2]</a> <a href="https://www.northdata.de/Netzsch,+Paul,+Selb/79a" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">10</td>
+<td><div class="nm">Fevzi Yavuz Murtezaoglu</div><div class="sub">Germany · 56 J. · ID FeMu257</div></td>
+<td class="num">€67.756</td>
+<td class="num">€57.608</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; Managing Director of ModuleWorks GmbH (via Murtezaoglu Beteiligungs GmbH)</div><div class="ration">Founder and owner-manager of a globally market-leading CAD/CAM software company with ~250 staff, held through a personal Beteiligungs (holding) GmbH. <a href="https://www.northdata.com/Murtezaoglu,+Fevzi+Yavuz,+Aachen/xo9" target="_blank" rel="noopener">[1]</a> <a href="https://www.moduleworks.com/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">11</td>
+<td><div class="nm">Roy Raanani</div><div class="sub">Switzerland · 44 J. · ID RoRa301</div></td>
+<td class="num">€49.734</td>
+<td class="num">€67.343</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder, former CEO &amp; President of Chorus.ai</div><div class="ration">Co-founder of Chorus.ai which was acquired by ZoomInfo for $575M, a large exit indicating substantial personal proceeds. <a href="https://www.swisspreneur.org/podcast/roy-raanani-ep257" target="_blank" rel="noopener">[1]</a> <a href="https://www.techaviv.com/people/roy-raanani" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">12</td>
+<td><div class="nm">Markus Ertler</div><div class="sub">Austria · 54 J. · ID MaEr263</div></td>
+<td class="num">€50.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Owner of AngelME Ventures; founder of Immobilien.NET; serial entrepreneur and business angel</div><div class="ration">Large classified-platform exit plus one of Austria&#x27;s most prominent business angels (~35 investments, AAIA &#x27;Super Angel&#x27;, Business Angel of the Year 2019). <a href="https://brutkasten.com/artikel/markus-ertler-business-angel-of-the-year-2019" target="_blank" rel="noopener">[1]</a> <a href="https://pitchbook.com/profiles/investor/153108-01" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">13</td>
+<td><div class="nm">Samuele Pinta</div><div class="sub">Luxembourg · 44 J. · ID SaPi300</div></td>
+<td class="num">€6.000</td>
+<td class="num">€47.619</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder &amp; COO, Satispay</div><div class="ration">Co-founder (2013) and COO of Satispay, a fintech that reached unicorn (&gt;EUR 1bn) status; co-founder equity in a company of that scale implies substantial wealth. Born 1982, based in Luxembourg — matches country and birth year. <a href="https://en.paperjam.lu/article/samuele-pinta-satispay-rethinking-finance-in-the-direct-to-consumer-era" target="_blank" rel="noopener">[1]</a> <a href="https://www.crunchbase.com/person/samuele-pinta" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">14</td>
+<td><div class="nm">Ignaz Forstmeier</div><div class="sub">Austria · 37 J. · ID IgFo326</div></td>
+<td class="num">€29.734</td>
+<td class="num">€41.420</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-Founder (former CMO) of Personio; Business Angel, Vienna</div><div class="ration">Co-founder of Personio, one of Europe&#x27;s most valuable startups (~USD 8.5bn), implying substantial founder equity; also an active angel investor. Country (Vienna/AT) and age (b. ~1988/89) align. <a href="https://www.founderspledge.com/members/1909" target="_blank" rel="noopener">[1]</a> <a href="https://www.linkedin.com/in/ignazforstmeier/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">15</td>
+<td><div class="nm">Jakob Glatz</div><div class="sub">Austria · 48 J. · ID JaGl286</div></td>
+<td class="num">€0</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">CEO &amp; Owner of the Glatz Group (Glatz GmbH &amp; Co KG), 4th-generation family owner; managing director/sole representative of IDZ Glatz GmbH, AULIN Vermögensverwaltung GmbH, FRI-Invest GmbH and GG Beteiligungs GmbH</div><div class="ration">Owner and 4th-generation head of a 130-year-old multinational Austrian trading group and the iconic Nuri brand, plus multiple personal asset-management/holding companies — classic UHNWI ownership profile. <a href="https://glatz.co.at/en/about-us/" target="_blank" rel="noopener">[1]</a> <a href="https://www.linkedin.com/in/jakob-glatz-3045853b/" target="_blank" rel="noopener">[2]</a> <a href="https://www.northdata.com/IDZ+Glatz+GmbH,+Wien/052354t" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td class="rk">16</td>
+<td><div class="nm">Dario Brignone</div><div class="sub">Italy · 44 J. · ID DaBr301</div></td>
+<td class="num">€20.813</td>
+<td class="num">€71.231</td>
+<td class="ct"><span class="badge vh">sehr hoch</span></td>
+<td class="role"><div class="rl">Co-founder &amp; CTO/CIO of Satispay</div><div class="ration">Co-founder and C-level executive of Satispay, an Italian fintech unicorn valued in the billions; a founding equity stake implies UHNWI-level wealth. <a href="https://www.crunchbase.com/person/dario-brignone" target="_blank" rel="noopener">[1]</a> <a href="https://endeavoritaly.org/entrepreneur/dario-brignone/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">86.0</td>
+</tr>
+<tr>
+<td class="rk">17</td>
+<td><div class="nm">Johannes Cech</div><div class="sub">Austria · 47 J. · ID JoCe289</div></td>
+<td class="num">€240.000</td>
+<td class="num">€781.415</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder/owner of JCCI GmbH (holding); co-builder of Geizhals.at; serial business angel &amp; venture builder (Startup-Manufaktur)</div><div class="ration">Key early builder of major Austrian platform Geizhals.at with a 2016 exit, now a prolific business angel across many early-stage startups. <a href="https://www.jcci.at/" target="_blank" rel="noopener">[1]</a> <a href="https://www.invest-austria.com/speaker/johannes-cech" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">18</td>
+<td><div class="nm">Teck Lee Chee</div><div class="sub">Singapore · 62 J. · ID TeCh236</div></td>
+<td class="num">€442.953</td>
+<td class="num">€579.583</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of Moveon Technologies Pte Ltd</div><div class="ration">Founder/CEP of a ~200-employee, $20M+ revenue advanced-optics manufacturer with blue-chip customers (Dyson) and a prior track record of building/leading companies. <a href="https://www.enterprisesg.gov.sg/resources/inspiring-stories/moveon-technologies" target="_blank" rel="noopener">[1]</a> <a href="https://www.a-star.edu.sg/News/a-star-innovate/innovates/innovate/moveon-technologies-shining-a-light-on-optical-innovation" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">19</td>
+<td><div class="nm">Stefan Mittnik</div><div class="sub">Germany · 72 J. · ID StMi200</div></td>
+<td class="num">€354.250</td>
+<td class="num">€413.105</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder of Scalable Capital; emeritus Professor/Chair of Financial Econometrics, LMU Munich (M2 Ventures GmbH is his investment vehicle)</div><div class="ration">Co-founder of a billion-euro fintech unicorn (Scalable Capital) and a prominent finance professor; clear founder/equity signal. <a href="https://en.wikipedia.org/wiki/Stefan_Mittnik" target="_blank" rel="noopener">[1]</a> <a href="https://www.en.finmetrics.statistik.uni-muenchen.de/staff/emeriti/mittnik/index.html" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">20</td>
+<td><div class="nm">Jakub Mahdal</div><div class="sub">UAE · 42 J. · ID JaMa308</div></td>
+<td class="num">€400.000</td>
+<td class="num">€400.000</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of Safetica Technologies; Partner at Eldar Ventures; active angel investor (Bergstars/BergStars principal-investment vehicle)</div><div class="ration">Founder/CEO of a substantial, revenue-generating cybersecurity firm and Forbes Czech 30-under-30; now Dubai-based full-time investor (Eldar Ventures, angel deals). UAE residence matches the record. <a href="https://theorg.com/org/safetica/org-chart/jakub-mahdal" target="_blank" rel="noopener">[1]</a> <a href="https://tracxn.com/d/companies/safetica" target="_blank" rel="noopener">[2]</a> <a href="https://bergstars.com/" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">21</td>
+<td><div class="nm">Roland Tauchner</div><div class="sub">Austria · 60 J. · ID RoTa241</div></td>
+<td class="num">€370.000</td>
+<td class="num">€137.667</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder and former Chairman of the Board of BaseTech Ventures AG</div><div class="ration">Co-owner/co-founder of a private investment holding group deploying proprietary capital across many portfolio companies; ex-Chairman of the Board. <a href="https://www.basetechventures.com/en/" target="_blank" rel="noopener">[1]</a> <a href="https://de.linkedin.com/posts/roger-luessi_wechsel-an-der-spitze-roger-l%C3%BCssi-folgt-activity-7138082166390919171-cdj5" target="_blank" rel="noopener">[2]</a> <a href="https://tracxn.com/d/venture-capital/basetech-ventures" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">22</td>
+<td><div class="nm">Thomas Schulz</div><div class="sub">Germany · 64 J. · ID ThSc229</div></td>
+<td class="num">€83.236</td>
+<td class="num">€354.691</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder &amp; Managing Partner/General Manager of AQAL Capital GmbH (Tom Schulz)</div><div class="ration">Founder of an investment firm and long-time serial entrepreneur who co-founded a publicly listed company — strong entrepreneurial/investor wealth signals. <a href="https://aqalgroup.com/about-us/team/" target="_blank" rel="noopener">[1]</a> <a href="https://www.crunchbase.com/person/tom-schulz-2" target="_blank" rel="noopener">[2]</a> <a href="https://aqalgroup.com/confessions-of-a-serial-entrepreneur-and-integral-investor/" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">23</td>
+<td><div class="nm">Heinz Raufer</div><div class="sub">Germany · 58 J. · ID HeRa248</div></td>
+<td class="num">€169.000</td>
+<td class="num">€310.209</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Managing Director of Raufer Capital GmbH; professional business angel; former Co-Founder &amp; CEO of Hotel.de</div><div class="ration">Co-founder/CEO of Hotel.de with a subsequent trade sale, winner of the German Founders Award and EY &#x27;Entrepreneur of the Year&#x27; (2006), now an active seed-stage business angel. <a href="https://raufer.de/" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.com/Raufer%20Capital%20GmbH,%20N%C3%BCrnberg/HRB%2031556" target="_blank" rel="noopener">[2]</a> <a href="https://pitchbook.com/profiles/investor/232159-42" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">24</td>
+<td><div class="nm">Stephan Berendsen</div><div class="sub">Germany · 62 J. · ID StBe236</div></td>
+<td class="num">€250.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; Managing Director of Berendsen Holding GmbH; founder/president of BBG Entertainment; founder of Living Mobile</div><div class="ration">Serial founder with a company exit to Disney (2005) and ongoing holding/entertainment ventures; a genuine entrepreneurial exit is a strong wealth signal. <a href="https://www.crunchbase.com/person/stephan-berendsen" target="_blank" rel="noopener">[1]</a> <a href="https://bbg-entertainment.com/about/" target="_blank" rel="noopener">[2]</a> <a href="https://www.northdata.com/Berendsen%20Holding%20GmbH,%20M%C3%BCnchen/HRB%20133881" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">25</td>
+<td><div class="nm">Andreas Korsus</div><div class="sub">Germany · 43 J. · ID AnKo306</div></td>
+<td class="num">€205.000</td>
+<td class="num">€220.601</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder &amp; Managing Director of GastroHero; owner/MD of Korsus Ventures GmbH; former owner/CEO of MeineLinse GmbH</div><div class="ration">Co-founder of GastroHero, a substantial e-commerce company, and serial entrepreneur now running his own venture holding; strong founder/owner wealth signal. <a href="https://www.crunchbase.com/person/andreas-korsus" target="_blank" rel="noopener">[1]</a> <a href="https://openregister.de/company/DE-HRB-R1901-14737" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">26</td>
+<td><div class="nm">Yvonne-Katrin Pucknat</div><div class="sub">Germany · 50 J. · ID YvPu280</div></td>
+<td class="num">€160.000</td>
+<td class="num">€214.002</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Chief Marketing Officer at ResMed Inc.; former President of ResMed GmbH &amp; Co. KG; board member at Demant; angel investor</div><div class="ration">C-level executive (CMO) of a large public medtech company plus a non-executive board seat at Demant and active angel investing indicate substantial affluence. <a href="https://www.demant.com/about/management-and-governance/katrin-pucknat" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.com/Pucknat,%20Yvonne-Katrin,%20Gr%C3%A4felfing/vh7" target="_blank" rel="noopener">[2]</a> <a href="https://www.betterventures.io/angels/katrinpucknat" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">27</td>
+<td><div class="nm">Christoph J. Martin</div><div class="sub">United Kingdom · 42 J. · ID ChMa309</div></td>
+<td class="num">€38.500</td>
+<td class="num">€176.328</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Chief Financial Officer (CFO) of PensionBee</div><div class="ration">C-level (CFO) of a substantial publicly listed fintech who led its IPO, implying meaningful equity/options. Name, UK location and age (b. 1984) align well. <a href="https://theorg.com/org/pensionbee/org-chart/christoph-j-martin" target="_blank" rel="noopener">[1]</a> <a href="https://uk.linkedin.com/in/christophjmartin" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">28</td>
+<td><div class="nm">Bardo Droege</div><div class="sub">Germany · 35 J. · ID BaDr334</div></td>
+<td class="num">€15.000</td>
+<td class="num">€119.019</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Partner at 468 Capital; Board Member of Droege Group; angel investor (BD1 GmbH, Point Dume Capital)</div><div class="ration">VC partner and board member of the family-owned Droege Group with numerous personal angel investments and board seats, indicating significant wealth and likely family fortune ties. <a href="https://theorg.com/org/468-capital/org-chart/bardo-droege" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.com/BD1%20GmbH,%20Essen/HRB%2032692" target="_blank" rel="noopener">[2]</a> <a href="https://tracxn.com/d/single-family-office/droege-group/__5JrZapKEUJ4GcuiZDxB5JkI5pQtC8XMaRdZPlgMY62o" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">29</td>
+<td><div class="nm">Doris Tomanek</div><div class="sub">Austria · 70 J. · ID DoTo205</div></td>
+<td class="num">€110.000</td>
+<td class="num">€90.850</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Former Management Board member / Head of HR (Personalvorstand) of UniCredit Bank Austria; later non-executive board member</div><div class="ration">Long-serving management board member (C-level) of one of Austria&#x27;s largest banks, a senior and highly compensated executive role. <a href="http://www.bankaustria.at/en/about-us-bank-austria-management-board-doris-tomanek.jsp" target="_blank" rel="noopener">[1]</a> <a href="https://www.humanresourcesmanager.de/personalwechsel/tomanek-verlaesst-unicredit-bank-austria/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">30</td>
+<td><div class="nm">Michael Ströck</div><div class="sub">Austria · 43 J. · ID MiSt305</div></td>
+<td class="num">€100.000</td>
+<td class="num">€100.000</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder &amp; Managing Partner of Allocator One (manager of Accessum I EuVECA); serial entrepreneur and VC/angel investor</div><div class="ration">Serial founder with a completed exit, co-founder of multiple VC funds and an active angel investor with numerous investments, indicating clear affluence. <a href="https://www.linkedin.com/in/mstroeck/" target="_blank" rel="noopener">[1]</a> <a href="https://www.firmenabc.at/accessum-i-euveca-gmbh-co-kg_BBWHd" target="_blank" rel="noopener">[2]</a> <a href="https://pitchbook.com/profiles/investor/125451-19" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">31</td>
+<td><div class="nm">Katja Ruhnke</div><div class="sub">Germany · 47 J. · ID KaRu291</div></td>
+<td class="num">€80.000</td>
+<td class="num">€98.867</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of CK Venture Capital GmbH; Chairwoman of German Business Angels Network (BAND)</div><div class="ration">Founder/CEO of an active family-backed VC with 20+ investments, named Business Angel of the Year 2023 and elected BAND chairwoman in 2025 - a prominent, clearly affluent figure in the German angel scene. <a href="https://www.ck-venture.com/en/ueber-uns/" target="_blank" rel="noopener">[1]</a> <a href="https://de.linkedin.com/in/katja-ruhnke-a7ba64196" target="_blank" rel="noopener">[2]</a> <a href="https://www.crunchbase.com/person/katja-ruhnke" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">32</td>
+<td><div class="nm">Claudia Nagl</div><div class="sub">Germany · 49 J. · ID ClNa283</div></td>
+<td class="num">€95.500</td>
+<td class="num">€46.238</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of High Rise Ventures GmbH (name in register: Dr.-Ing. Claudia Nagel)</div><div class="ration">Serial founder (KIWI.KI, Skyflare) and founder/CEO of an established VC/company builder plus active angel investing — clear entrepreneurial/investor wealth signal. <a href="https://www.crunchbase.com/person/claudia-nagel" target="_blank" rel="noopener">[1]</a> <a href="https://www.highrise.ventures/about-us" target="_blank" rel="noopener">[2]</a> <a href="https://www.immobilienmanager.de/kiwi-gruenderin-claudia-nagel-startet-proptech-company-builder-high-rise-ventures-20022018" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">33</td>
+<td><div class="nm">Kambis Kohansal Vajargah</div><div class="sub">Austria · 39 J. · ID KaVa321</div></td>
+<td class="num">€82.092</td>
+<td class="num">€81.662</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Head of Startup-Services at WKÖ (Austrian Federal Economic Chamber); serial startup founder and angel investor (RaHel GmbH is his personal holding)</div><div class="ration">Serial founder of multiple ventures and active angel investor across several companies — prominent, affluent entrepreneur and investor. <a href="https://www.crunchbase.com/person/kambis-kohansal-vajargah" target="_blank" rel="noopener">[1]</a> <a href="https://www.fh-wien.ac.at/en/news/fhwien-lecturer-kambis-kohansal-vajargah-is-the-new-head-of-startup-services-at-the-wko/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">34</td>
+<td><div class="nm">Patrick Nathen</div><div class="sub">Germany · 40 J. · ID PaNa317</div></td>
+<td class="num">€63.816</td>
+<td class="num">€81.476</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Co-founder of Lilium (eVTOL); former VP Product / Head of Calculation &amp; Design</div><div class="ration">Co-founder of a formerly publicly listed, multi-billion-valued eVTOL company; founder equity and profile indicate high affluence. <a href="https://lilium.com/patrick" target="_blank" rel="noopener">[1]</a> <a href="https://www.crunchbase.com/person/patrick-nathen" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">35</td>
+<td><div class="nm">Markus Kainz</div><div class="sub">Austria · 40 J. · ID MaKa314</div></td>
+<td class="num">€69.646</td>
+<td class="num">€62.283</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of primeCROWD / Gateway Ventures (via Lift Your Ideas GmbH)</div><div class="ration">Founder/CEO of a prominent angel-investor network and serial startup founder and active business angel, a well-known figure in the Austrian startup scene. <a href="https://prime-crowd.com/en/markus-kainz" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.de/Lift+Your+Ideas+GmbH,+Wien/493011t" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">36</td>
+<td><div class="nm">Frederik Tengg</div><div class="sub">Austria · 47 J. · ID FrTe289</div></td>
+<td class="num">€60.000</td>
+<td class="num">€61.356</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Entrepreneur &amp; investor; Managing Director of PROTEIN Holding GmbH, Inject Star Maschinenbau GmbH and others</div><div class="ration">Managing director/owner across a manufacturing company, a holding and a real-estate/investment vehicle, and an active angel investor — a clearly affluent multi-company entrepreneur. <a href="https://www.firmenabc.at/person/tengg-frederik_jimock" target="_blank" rel="noopener">[1]</a> <a href="https://blog.gateway.ventures/lets-talk-about-investing-interview-mit-investor-frederik-tengg/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">37</td>
+<td><div class="nm">Ingomar Weber</div><div class="sub">Germany · 54 J. · ID InWe263</div></td>
+<td class="num">€55.000</td>
+<td class="num">€55.000</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; CEO of Carcharodon Capital GmbH; founder/former chairman of FAS AG</div><div class="ration">Founder who sold his company (FAS AG) and is now a well-known active business angel with numerous board seats — confirmed exit plus prominent investor profile. <a href="https://www.whatsup-corporate-finance.de/private-equity/2022/03/carcharodon-capital-der-business-angel-mit-biss/" target="_blank" rel="noopener">[1]</a> <a href="https://www.crunchbase.com/person/ingo-weber-e58e" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">38</td>
+<td><div class="nm">Benjamin Puche</div><div class="sub">Germany · 42 J. · ID BePu307</div></td>
+<td class="num">€52.277</td>
+<td class="num">€52.277</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">CEO of Audentra Group (formerly &#x27;House of Experts&#x27;); MD of 4P Familiengesellschaft mbH</div><div class="ration">Founder/CEO building a mid-cap TICC group via M&amp;A with several holding entities plus a personal family investment company — senior serial dealmaker, clearly affluent. <a href="https://www.northdata.com/Puche,%20Benjamin,%20Gr%C3%A4felfing/rhc" target="_blank" rel="noopener">[1]</a> <a href="https://audentra.com/audentra/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">39</td>
+<td><div class="nm">Stefan Artner</div><div class="sub">Austria · 58 J. · ID StAr249</div></td>
+<td class="num">€45.831</td>
+<td class="num">€45.831</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; co-owner (50%) of AUBMES Invest GmbH; Partner &amp; Head of Real Estate at DORDA (attorney-at-law)</div><div class="ration">Senior equity partner at a top Austrian law firm and active business angel running his own diversified startup investment company; award-winning (Caesar 2016). <a href="https://aubmes.at/en/stefan-artner/" target="_blank" rel="noopener">[1]</a> <a href="https://www.northdata.com/AUBMES+Invest+GmbH,+Wien/437632b" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">40</td>
+<td><div class="nm">Julijan Fortunat</div><div class="sub">Slovenia · 66 J. · ID JuFo219</div></td>
+<td class="num">€45.000</td>
+<td class="num">€44.046</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">President of the Management Board (CEO) of Salonit Anhovo</div><div class="ration">Long-serving CEO/board president of Slovenia&#x27;s largest cement company and recipient of a regional lifetime-achievement management award; senior executive of a substantial industrial firm. <a href="https://www.salonit.si/kontakti/uprava-druzbe/2018092714342982/julijan-fortunat/" target="_blank" rel="noopener">[1]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">41</td>
+<td><div class="nm">Michel Dahdah</div><div class="sub">USA · 32 J. · ID MiDa343</div></td>
+<td class="num">€25.000</td>
+<td class="num">€40.502</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Crypto entrepreneur; co-founder of C3 and Rand Labs, General Partner at Borderless Capital</div><div class="ration">Distinctive name and US base align; multiple founded ventures plus a VC General Partner role and YC-backed startup indicate substantial founder/investor standing (no verified fortune figure). <a href="https://twosigmaventures.com/blog/article/c3s-michel-dahdah-wants-to-make-defi-as-easy-to-use-as-cefi/" target="_blank" rel="noopener">[1]</a> <a href="https://signal.nfx.com/investors/michel-dahdah_1" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">42</td>
+<td><div class="nm">Stephan Dertnig</div><div class="sub">Austria · 65 J. · ID StDe226</div></td>
+<td class="num">€25.000</td>
+<td class="num">€37.402</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Owner of Futurespace GmbH; former Founding/Senior Partner &amp; Managing Director at Boston Consulting Group (ex-Chairman BCG CIS)</div><div class="ration">Former founding/senior partner and managing director of BCG (a role associated with very high income/wealth) with a 25-year top-tier consulting career. <a href="https://www.ashoka-visionaryprogram.org/ashoka_people/stephan-dertnig/" target="_blank" rel="noopener">[1]</a> <a href="http://www.inits.at/netzwerk-2/mentoren/stephan-dertnig/" target="_blank" rel="noopener">[2]</a> <a href="https://www.firmenabc.at/futurespace-gmbh_GTJd" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">43</td>
+<td><div class="nm">Branko Drobnak</div><div class="sub">Slovenia · 75 J. · ID BrDr186</div></td>
+<td class="num">€30.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Founder &amp; procurator of Arima d.o.o.; founder of Poteza brokerage house; founder of Business Angels of Slovenia</div><div class="ration">Prominent Slovenian financier and serial angel investor who founded a brokerage house and the national business-angels network; a well-known, evidently wealthy figure in Slovenian finance. <a href="https://si.linkedin.com/in/brankodrobnak" target="_blank" rel="noopener">[1]</a> <a href="https://startup-plus.podjetniskisklad.si/en/investitorji/branko-drobnak-poslovni-angeli-slovenije/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">44</td>
+<td><div class="nm">Hansjörg Tengg</div><div class="sub">Austria · 79 J. · ID HaTe174</div></td>
+<td class="num">€30.000</td>
+<td class="num">€29.996</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Managing Director &amp; ~33% shareholder of VIBEG Veldidena Immobilien und Beteiligungs GmbH; Chairman of Shareholder Council; owner of Tengg und Partner GmbH and smart technologies GmbH</div><div class="ration">One-third shareholder and MD of a real-estate/participation holding company, owner of several other firms, and a former CEO of a major Austrian mobile operator (max.mobil) and other large companies; a senior, evidently affluent business figure. <a href="https://www.northdata.com/VIBEG+Veldidena+Immobilien+und+Beteiligungs+GmbH,+Wien/347594v" target="_blank" rel="noopener">[1]</a> <a href="https://www.leadersnet.at/news/8144,hansjoerg-tengg.html" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">45</td>
+<td><div class="nm">Gabriel Tirouflet</div><div class="sub">Austria · 47 J. · ID GaTi292</div></td>
+<td class="num">€30.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Partner at Kermingan; ex-CEO Molzym; Venture Partner at Speedinvest; Advisor at Gateway Ventures</div><div class="ration">Distinctive name, Austria/Vienna base and profile (b.1979, INSEAD MBA, 18 yrs experience) align; CEO of medtech companies with a reported 2016 exit, plus VC partner roles across multiple ventures. Advisor at Gateway Ventures (the investor network). <a href="https://www.crunchbase.com/person/gabriel-tirouflet" target="_blank" rel="noopener">[1]</a> <a href="https://www.linkedin.com/in/gabriel-tirouflet-4165b34/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">46</td>
+<td><div class="nm">Gabriele Medingdörfer</div><div class="sub">Germany · 59 J. · ID GaMe246</div></td>
+<td class="num">€30.000</td>
+<td class="num">€26.201</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">CEO of LONG-TIME-LINER Conture Make-up GmbH; Managing Director of Maria Galland</div><div class="ration">Distinctive name, Germany (Munich) base and age (b.1967) align; C-level leader (CEO) of substantial, well-known cosmetics companies with a long executive career at L&#x27;Oreal/Estee Lauder. Note she succeeded the founder rather than being the owner. <a href="https://de.linkedin.com/in/gabrielemedingdoerfer" target="_blank" rel="noopener">[1]</a> <a href="https://www.long-time-liner.com/gabriele-medingdoerfer-im-interview-auf-muenchen-tv/" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">47</td>
+<td><div class="nm">Johannes Hornig</div><div class="sub">Austria · 41 J. · ID JoHo313</div></td>
+<td class="num">€20.000</td>
+<td class="num">€27.714</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Owner &amp; CEO of J. Hornig Holding; 4th-generation owner of J. Hornig coffee; business angel</div><div class="ration">Fourth-generation family owner of an established Austrian coffee company (~€20M revenue) which he grew, now running a family investment holding and active as an angel investor. <a href="https://www.johanneshornig.com/" target="_blank" rel="noopener">[1]</a> <a href="https://www.linkedin.com/in/johannes-hornig/" target="_blank" rel="noopener">[2]</a> <a href="https://www.jhornig.com/pages/unsere-geschichte" target="_blank" rel="noopener">[3]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">48</td>
+<td><div class="nm">Paul Kolarik</div><div class="sub">Austria · 42 J. · ID PaKo308</div></td>
+<td class="num">€25.000</td>
+<td class="num">€19.205</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Owner &amp; Managing Director, Kolarik im Prater GmbH (3rd generation)</div><div class="ration">Owner/managing director of a substantial multi-generational Austrian family business and named EY Entrepreneur Of The Year 2025 (Sustainability); also an active angel investor. <a href="https://www.ey.com/de_at/entrepreneur-of-the-year-oesterreich/hall-of-fame/2025/paul-kolarik" target="_blank" rel="noopener">[1]</a> <a href="https://blog.gateway.ventures/lets-talk-about-investing-interview-with-investor-paul-kolarik/?lang=en" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">49</td>
+<td><div class="nm">Tatjana Marčac Grahek</div><div class="sub">Slovenia · 66 J. · ID TaGr222</div></td>
+<td class="num">€23.000</td>
+<td class="num">€0</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">Serial founder &amp; investor; ex-CEO/Director of Kemomed d.o.o.; founder of Arika and Valero/TMG Consulting</div><div class="ration">Distinctive name is an exact match; Slovenian serial founder with two successful exits in life sciences and now an active business angel, a strong founder/exit + angel wealth signal. <a href="https://si.linkedin.com/in/t-m-grahek" target="_blank" rel="noopener">[1]</a> <a href="https://www.ceed.si/podcast-pika-na-p/e66tatjanamarcacgrahek-je-brez-pravilnikov-vase-podjetje-na-prepihu" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr>
+<tr>
+<td class="rk">50</td>
+<td><div class="nm">Valon Lluka</div><div class="sub">Kosovo · 51 J. · ID VaLl275</div></td>
+<td class="num">€20.000</td>
+<td class="num">€20.000</td>
+<td class="ct"><span class="badge hi">hoch</span></td>
+<td class="role"><div class="rl">CEO of Mabetex Holding JSC; Chairman of the Board of Banka Ekonomike; Honorary Consul of Ghana to Kosovo</div><div class="ration">Long-serving CEO of a major international holding group and chairman of a national bank — a prominent, top-level business figure in Kosovo. <a href="https://www.linkedin.com/in/valonlluka/" target="_blank" rel="noopener">[1]</a> <a href="https://www.bekonomike.com/en/Bordi-i-Drejtoreve/Valon-Lluka" target="_blank" rel="noopener">[2]</a> </div></td>
+<td class="num">76.0</td>
+</tr></tbody></table></div>
+<p class="foot">Reihenfolge: Vermögensstufe, dann Konfidenz der Quelle. Kapitalspalten dienen nur der Info. Vollständige Daten: <code>investors-enriched.csv</code></p>
+</div>
